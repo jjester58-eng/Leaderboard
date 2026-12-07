@@ -1,8 +1,22 @@
 import "./App.css";
 
-const projects = Array.from({ length: 15 }, (_, index) => ({
-  number: String(index + 1).padStart(2, "0"),
-}));
+const projects = [
+  { name: "Arlington Office Complex", type: "Office" },
+  { name: "Farless McPherson Place", type: "Project" },
+  { name: "Forney ER", type: "Healthcare" },
+  { name: "Heritage Glen Prototype", type: "Prototype" },
+  { name: "iCare Van Alstyne", type: "Healthcare" },
+  { name: "McPherson Retail", type: "Retail" },
+  { name: "North Tarrant Parkway", type: "Project" },
+  { name: "Northlake Building", type: "Commercial" },
+  { name: "Southlake MOB", type: "Medical Office" },
+  { name: "Granbury Garage", type: "Garage" },
+  { name: "Cauble Simmons Azle Container Restaurant", type: "Restaurant" },
+  { name: "Cunningham Residence", type: "Residential" },
+  { name: "Freeform Heritage Glen", type: "Project" },
+  { name: "Gasca MOB", type: "Medical Office" },
+  { name: "Rhome Campus", type: "Campus" },
+];
 
 const skills = [
   "Revit",
@@ -71,33 +85,37 @@ function App() {
         <section className="work-section" id="work">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">A SELECTION IN PROGRESS</p>
+              <p className="eyebrow">PROJECT PORTFOLIO</p>
               <h2>Selected <em>work.</em></h2>
             </div>
-            <p className="section-aside">15 projects are being reviewed and curated.<br />Featured work and project details coming soon.</p>
+            <p className="section-aside">15 projects · 2023–2026<br />Project imagery will be added as it is gathered.</p>
           </div>
 
           <div className="project-grid">
             {projects.map((project, index) => (
-              <article className={`project-card project-card-${(index % 3) + 1}`} key={project.number}>
+              <article className={`project-card project-card-${(index % 3) + 1}`} key={project.name}>
                 <div className="project-visual">
                   <div className="visual-frame">
-                    <span className="visual-number">{project.number}</span>
-                    <div className="placeholder-building">
+                    <span className="visual-number">{String(index + 1).padStart(2, "0")}</span>
+                    <div className="placeholder-building" aria-hidden="true">
                       <div className="building-roof" />
                       <div className="building-body">
                         <span /><span /><span /><span /><span /><span />
                       </div>
                       <div className="building-base" />
                     </div>
-                    <span className="visual-note">IMAGE TO BE ADDED</span>
+                    <span className="visual-note">PROJECT IMAGE</span>
+                    <span className="image-placeholder-label">IMAGE COMING SOON</span>
                   </div>
                 </div>
                 <div className="project-meta">
-                  <div><span className="project-kicker">PROJECT {project.number}</span><h3>Project details coming soon</h3></div>
-                  <span className="project-arrow">↗</span>
+                  <div>
+                    <span className="project-kicker">{project.type.toUpperCase()}</span>
+                    <h3>{project.name}</h3>
+                  </div>
+                  <span className="project-arrow" aria-hidden="true">↗</span>
                 </div>
-                <p className="project-description">Project type, role, software, and selected views will be added after review.</p>
+                <p className="project-description">Project images and selected views will be added here.</p>
               </article>
             ))}
           </div>
