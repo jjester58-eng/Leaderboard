@@ -44,7 +44,7 @@ function App() {
           <a href="#work">Selected work</a>
           <a href="#approach">Capabilities</a>
           <a href="#about">About</a>
-          <a className="nav-contact" href="#contact">Get in touch <span>↗</span></a>
+          <a className="nav-contact" href="mailto:wjester0@gmail.com">Email Weston <span>↗</span></a>
         </nav>
       </header>
 
@@ -148,7 +148,9 @@ function App() {
         <section className="contact-section" id="contact">
           <p className="eyebrow">NEXT STEPS</p>
           <h2>Let's make the<br /><em>next idea real.</em></h2>
-          <p>For opportunities and professional inquiries, contact information will be added here.</p>
+          <p>For opportunities and professional inquiries, reach out directly.</p>
+          <a className="button button-dark contact-email" href="mailto:wjester0@gmail.com?subject=Portfolio%20Inquiry">Email Weston <span>↗</span></a>
+          <a className="contact-address" href="mailto:wjester0@gmail.com">wjester0@gmail.com</a>
           <span className="contact-note">WESTON JESTER · ARCHITECTURAL DESIGN PORTFOLIO</span>
         </section>
       </main>
