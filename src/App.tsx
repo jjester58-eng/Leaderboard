@@ -1,98 +1,147 @@
-import { useEffect, useState } from "react";
+import "./App.css";
 
-const API_URL =
-  "https://script.google.com/macros/s/AKfycby1uLYVXpgc69pCTU1gn751dEZ6DNsK3IJgeWKXGxt3dmLiyd8tSN0gD_6p9gdv1HbUIw/exec";
+const projects = Array.from({ length: 15 }, (_, index) => ({
+  number: String(index + 1).padStart(2, "0"),
+}));
 
-type Lifter = {
-  Place?: number;
-  "Weight Class"?: string | number;
-  "Lifter Name"?: string;
-  "Lifter #"?: string | number;
-  "Best Squat"?: number;
-  "Best Bench"?: number;
-  "Best DL"?: number;
-  Total?: number;
-  "Body Weight"?: number;
-};
+const skills = [
+  "Revit",
+  "AutoCAD",
+  "SketchUp",
+  "V-Ray",
+  "Twinmotion",
+  "Photoshop",
+  "Civil 3D",
+  "SolidWorks",
+  "Inventor",
+  "Unreal Engine",
+  "AutoCAD Plant 3D",
+];
 
-export default function App() {
-  const [data, setData] = useState<Lifter[]>([]);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    const load = () => {
-      fetch(API_URL)
-        .then((res) => res.json())
-        .then((json) => {
-          console.log("API RESPONSE:", json);
-          const rows = json.Leaderboard || [];
-
-          const clean = rows.filter((r: any) => r["Lifter Name"] && r.Total);
-
-          setData(clean);
-        })
-        .catch((err) => setError(err.toString()));
-    };
-
-    load(); // initial fetch
-    const interval = setInterval(load, 10000); // every 10 seconds
-
-    return () => clearInterval(interval);
-  }, []);
-
-  if (error) return <div style={{ color: "red" }}>Error: {error}</div>;
-  if (!data.length) return <div>Loading leaderboard…</div>;
-
-  // Group by weight class
-  const grouped = data.reduce<Record<string, Lifter[]>>((acc, row) => {
-    const key = String(row["Weight Class"] || "Unknown");
-    acc[key] ||= [];
-    acc[key].push(row);
-    return acc;
-  }, {});
-
+function App() {
   return (
-    <div style={{ padding: 20 }}>
-      <h1>Powerlifting Leaderboard</h1>
+    <div className="site-shell">
+      <header className="site-header">
+        <a className="wordmark" href="#top" aria-label="Weston Jester home">
+          <span className="wordmark-mark">WJ</span>
+          <span className="wordmark-name">WESTON JESTER</span>
+        </a>
+        <nav className="main-nav" aria-label="Main navigation">
+          <a href="#work">Selected work</a>
+          <a href="#approach">Capabilities</a>
+          <a href="#about">About</a>
+          <a className="nav-contact" href="#contact">Get in touch <span>↗</span></a>
+        </nav>
+      </header>
 
-      {Object.entries(grouped).map(([weight, lifters]) => (
-        <div key={weight} style={{ marginBottom: 40 }}>
-          <h2>Weight Class: {weight}</h2>
+      <main id="top">
+        <section className="hero">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-line" /> ARCHITECTURAL DESIGN · BIM · VISUALIZATION</p>
+            <h1>Ideas shaped<br />into <em>built form.</em></h1>
+            <p className="hero-intro">
+              Architectural drafting, Revit modeling, and visual storytelling —
+              bringing design intent into clear, thoughtful documentation.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-dark" href="#work">Explore the work <span>↓</span></a>
+              <a className="text-link" href="#about">A little about me <span>↗</span></a>
+            </div>
+          </div>
+          <div className="hero-art" aria-label="Abstract architectural line drawing">
+            <div className="art-label art-label-top">DESIGN / 01</div>
+            <div className="architecture-art">
+              <div className="art-plane plane-back" />
+              <div className="art-plane plane-front" />
+              <div className="art-grid" />
+              <div className="art-shadow" />
+              <div className="art-caption">FORM FOLLOWS<br />INTENTION.</div>
+            </div>
+            <div className="art-label art-label-bottom"><span>32° 45' N</span><span>DESIGN PORTFOLIO — 2026</span></div>
+          </div>
+          <div className="hero-index"><span>01</span><span className="index-rule" /><span>PORTFOLIO</span></div>
+        </section>
 
-          <table
-            width="100%"
-            cellPadding={6}
-            style={{ borderCollapse: "collapse" }}
-          >
-            <thead>
-              <tr style={{ background: "#eee" }}>
-                <th>Place</th>
-                <th>Name</th>
-                <th>#</th>
-                <th>Squat</th>
-                <th>Bench</th>
-                <th>DL</th>
-                <th>Total</th>
-                <th>BW</th>
-              </tr>
-            </thead>
-            <tbody>
-              {lifters.map((l, i) => (
-                <tr key={i}>
-                  <td>{l.Place || ""}</td>
-                  <td>{l["Lifter Name"]}</td>
-                  <td>{l["Lifter #"]}</td>
-                  <td>{l["Best Squat"]}</td>
-                  <td>{l["Best Bench"]}</td>
-                  <td>{l["Best DL"]}</td>
-                  <td style={{ fontWeight: "bold" }}>{l.Total}</td>
-                  <td>{l["Body Weight"]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ))}
+        <section className="intro-strip" id="approach">
+          <p className="eyebrow">THE PRACTICE</p>
+          <p className="intro-statement">A balance of <em>technical precision</em> and visual clarity — from the first model to the final sheet.</p>
+          <div className="intro-note">Focused on the details that help ideas move from screen to site.</div>
+        </section>
+
+        <section className="work-section" id="work">
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow">A SELECTION IN PROGRESS</p>
+              <h2>Selected <em>work.</em></h2>
+            </div>
+            <p className="section-aside">15 projects are being reviewed and curated.<br />Featured work and project details coming soon.</p>
+          </div>
+
+          <div className="project-grid">
+            {projects.map((project, index) => (
+              <article className={`project-card project-card-${(index % 3) + 1}`} key={project.number}>
+                <div className="project-visual">
+                  <div className="visual-frame">
+                    <span className="visual-number">{project.number}</span>
+                    <div className="placeholder-building">
+                      <div className="building-roof" />
+                      <div className="building-body">
+                        <span /><span /><span /><span /><span /><span />
+                      </div>
+                      <div className="building-base" />
+                    </div>
+                    <span className="visual-note">IMAGE TO BE ADDED</span>
+                  </div>
+                </div>
+                <div className="project-meta">
+                  <div><span className="project-kicker">PROJECT {project.number}</span><h3>Project details coming soon</h3></div>
+                  <span className="project-arrow">↗</span>
+                </div>
+                <p className="project-description">Project type, role, software, and selected views will be added after review.</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="capabilities-section">
+          <div className="capabilities-title">
+            <p className="eyebrow">TOOLS & METHODS</p>
+            <h2>Designed with<br /><em>purpose.</em></h2>
+          </div>
+          <div className="capabilities-content">
+            <p className="capabilities-copy">A versatile digital toolkit for developing architectural ideas, producing coordinated drawings, and communicating design through compelling imagery.</p>
+            <div className="skill-list">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+          </div>
+        </section>
+
+        <section className="about-section" id="about">
+          <div className="about-number">02 / ABOUT</div>
+          <div className="about-content">
+            <p className="eyebrow">THE DESIGNER</p>
+            <h2>Thoughtful design.<br /><em>Clear communication.</em></h2>
+            <p>Weston Jester is an architectural drafter and renderer with professional experience supporting architectural and structural design work. His work brings together technical drawing, digital modeling, and visualization to help communicate how a project is imagined and how it comes together.</p>
+            <div className="about-facts">
+              <div><span>EDUCATION</span><strong>A.A.S. Architectural Design &<br />Engineering Graphics Technology</strong><small>Texas State Technical College · 2025</small></div>
+              <div><span>PROFESSIONAL EXPERIENCE</span><strong>Architectural drafting<br />& 3D visualization</strong><small>Covenant Architecture · 2023–Present</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact">
+          <p className="eyebrow">NEXT STEPS</p>
+          <h2>Let's make the<br /><em>next idea real.</em></h2>
+          <p>For opportunities and professional inquiries, contact information will be added here.</p>
+          <span className="contact-note">WESTON JESTER · ARCHITECTURAL DESIGN PORTFOLIO</span>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <a className="footer-brand" href="#top">WJ<span> / </span>WESTON JESTER</a>
+        <span>DESIGN PORTFOLIO · 2026</span>
+        <a href="#top">BACK TO TOP ↑</a>
+      </footer>
     </div>
   );
 }
+
+export default App;
